@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathe-Nachhilfe in Cham &amp; Waldmünchen | Sandro</title>
+<meta name="claude:search" content="Schlichte Website für Mathe-Nachhilfe von Klasse 1 bis 13, in Präsenz in Cham, Waldmünchen und Umgebung oder online: Hausaufgabenhilfe, Lernlücken schließen, Vorbereitung auf Schulaufgaben, Quali, Mittlere Reife und Abitur. Richtet sich an Eltern, mit einem Bereich für Eltern. Hellblaues, ruhiges Design mit einer Treppe von Klasse 1 bis zum Abi, Preisen, Über-mich-Text, Kontaktformular, Impressum und Datenschutzerklärung. Landingpage, Nachhilfe-Werbung.">
+<meta name="description" content="Mathe-Nachhilfe in Cham, Waldmünchen und Umgebung oder online, für Klasse 1–13: Hausaufgaben, Lernlücken, Schulaufgaben, Quali, Mittlere Reife und Abitur. Kostenloses Kennenlernen.">
+<style>
+/* VOICE everyday, calm and friendly: simple page for parents and pupils
+   IDEA a light-blue maths exercise book: handwritten sums ticked off, step by step
+   PICTURE a staircase rising from Klasse 1 to the Abitur, each step with a handwritten sum
+   COLOUR white + light sky blue fields (dominant), mid sky blue (support), deep blue for buttons and ink
+   TYPE system fonts only (no external font loading), a handwriting system font for the sums
+   LAYOUT laptop: title and facts across the top, staircase full width beneath; phone: title, staircase as rising bars, buttons */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1724);
+--sky:light-dark(#e8f4fe,#13253a);
+--sky2:light-dark(#bfe1fb,#1d3a5a);
+--step:light-dark(#7cc3f2,#3f8fd0);
+--step2:light-dark(#4aa8e8,#5aa9e8);
+--ink:light-dark(#10243a,#e9f3fd);
+--soft:light-dark(#4b6077,#a7bccf);
+--blue:light-dark(#1769b3,#5fb0f0);
+--btnink:light-dark(#ffffff,#08121d);
+--line:light-dark(#d6e8f7,#23405e);
+--card:light-dark(#ffffff,#122133)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,56px);font-weight:800}
+h2{font-size:clamp(30px,3.4vw,40px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(44px,6vw,84px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.sky{background:var(--sky)}
+.wrap{max-width:1120px;margin:0 auto}
+.hand{font-family:"Bradley Hand","Segoe Print","Comic Sans MS",cursive;color:var(--blue);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--blue);font-size:16px;cursor:pointer;font-family:inherit}
+.btn.pri{background:var(--blue);color:var(--btnink)}
+.btn.sec{background:transparent;color:var(--blue)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--step2);outline-offset:2px}
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:20px;min-height:64px;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:18px;white-space:nowrap}
+.links{display:flex;gap:22px;margin-left:auto;font-weight:500;font-size:15px}
+.links a{text-decoration:none;padding:8px 0}
+.links a:hover{color:var(--blue)}
+.nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+/* hero */
+.hero{padding-bottom:0}
+.top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,4vw,64px);align-items:end}
+.tl{display:block;font-size:clamp(24px,3vw,34px);font-weight:700;color:var(--blue);letter-spacing:-.01em;margin-top:12px}
+.lead{font-size:19px;color:var(--soft);margin-top:18px;max-width:56ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.facts li{background:var(--card);border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center}
+.facts svg{flex:none;color:var(--blue)}
+.facts b{display:block}
+.facts span{color:var(--soft);font-size:15px}
+/* staircase */
+.stairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,20px);align-items:end;margin-top:clamp(36px,5vw,56px)}
+.st{display:flex;flex-direction:column;gap:12px}
+.note{font-size:clamp(26px,2.6vw,34px);line-height:1.1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.note svg{flex:none}
+.step{height:var(--h);background:var(--step);color:var(--ink);border-radius:14px 14px 0 0;padding:14px 16px;display:flex;flex-direction:column}
+.st:nth-child(n+3) .step{background:var(--step2)}
+.step b{font-size:19px;white-space:nowrap}
+.step span{font-size:15px}
+/* offer */
+.head{max-width:640px;margin-bottom:clamp(26px,4vw,40px)}
+.head p{color:var(--soft);font-size:18px;margin-top:12px}
+.offer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:var(--sky);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card .hand{font-size:27px;line-height:1.1;min-height:60px}
+.card p{color:var(--soft);font-size:16px}
+.parents .card{background:var(--card)}
+.pic{color:var(--blue)}
+/* prices */
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pr{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.pr.best{border:2px solid var(--blue)}
+.amt{font-size:clamp(38px,4vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.amt small{font-size:16px;font-weight:500;color:var(--soft);letter-spacing:0}
+.pr p{color:var(--soft);font-size:16px}
+.note2{margin-top:16px;font-size:15px;color:var(--soft)}
+.thanks{margin-top:14px;display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:14px;padding:14px 16px;font-size:16px;max-width:760px}
+.thanks svg{flex:none;color:var(--blue);margin-top:2px}
+.sample{margin-top:6px;font-size:14px;color:var(--soft)}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center}
+.sheet{background:var(--sky);border-radius:18px;padding:28px}
+.sheet .hand{font-size:32px;line-height:1.3}
+.about p{font-size:18px;margin-top:14px}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:start}
+.direct{margin-top:22px;display:grid;gap:14px}
+.direct a{display:flex;gap:12px;align-items:center;text-decoration:none;font-size:18px;font-weight:700}
+.direct svg{flex:none;color:var(--blue)}
+.direct span{font-weight:400;color:var(--soft);font-size:15px;display:block}
+form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,30px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+.full{grid-column:1/-1}
+input,select,textarea{font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%;min-height:48px}
+textarea{min-height:110px;resize:vertical}
+.out{display:none;grid-column:1/-1;background:var(--sky);border-radius:12px;padding:14px;font-size:15px}
+.out.show{display:block}
+.out pre{white-space:pre-wrap;font:14px/1.5 system-ui,sans-serif;margin:10px 0;background:var(--bg);padding:10px;border-radius:8px;overflow-x:auto}
+.legal{display:grid;gap:14px;font-size:16px}
+.legal>*{max-width:780px}
+.legal h3{font-size:18px;margin-top:10px}
+.todo{background:var(--card);border:1.5px dashed var(--step2);border-radius:10px;padding:10px 14px;font-size:15px}
+.legal h2{font-size:28px}
+.legal-sub{color:var(--soft);margin-top:-8px}
+.legal a{color:var(--blue)}
+footer{border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a{text-decoration:none}
+@media(max-width:960px){.offer{grid-template-columns:repeat(2,minmax(0,1fr))}.prices{grid-template-columns:minmax(0,1fr)}.links{display:none}.nav .btn{margin-left:auto}}
+@media(max-width:760px){.top,.about,.contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+body{font-size:16px}
+.offer{grid-template-columns:minmax(0,1fr)}
+.stairs{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:28px}
+.st{gap:6px}
+.note{font-size:26px}
+.step{height:auto;width:var(--w);border-radius:0 12px 12px 0;padding:10px 14px}
+.hero{padding-bottom:40px}
+form{grid-template-columns:minmax(0,1fr)}
+.card .hand{min-height:0}
+.logo .city{display:none}
+}
+@media(prefers-reduced-motion:no-preference){.step{animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.12s);transform-origin:bottom}@keyframes rise{from{transform:scaleY(.15);opacity:.4}to{transform:none;opacity:1}}}
+@media(prefers-reduced-motion:no-preference) and (max-width:600px){.step{transform-origin:left}@keyframes rise{from{transform:scaleX(.2);opacity:.4}to{transform:none;opacity:1}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tick" viewBox="0 0 40 32"><path d="M4 17 L15 27 L36 4" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="in">
+    <a class="logo" href="#start" aria-label="Mathe-Nachhilfe Sandro, zum Seitenanfang">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="10" fill="var(--step2)"/><path d="M10 17h14M17 10v14" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>
+      <span>Mathe-Nachhilfe<span class="city"> Sandro</span></span>
+    </a>
+    <nav class="links" aria-label="Hauptnavigation">
+      <a href="#angebot">Angebot</a><a href="#eltern">Für Eltern</a><a href="#ueber-mich">Über mich</a><a href="#preise">Preise</a>
+    </nav>
+    <a class="btn pri" href="#kontakt">Anfragen</a>
+  </div>
+</header>
+
+<main id="start">
+<section class="band sky hero">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Mathe-Nachhilfe<span class="tl">Damit x nicht länger unbekannt bleibt.</span></h1>
+        <p class="lead">Ich bin Sandro, Student an der Uni Regensburg, und helfe Schülerinnen und Schülern seit über einem Jahr, in Mathe wieder durchzublicken. Egal ob Grundschule oder Abitur: Gemeinsam bauen wir ein besseres Verständnis für Mathe auf.</p>
+        <div class="ctas">
+          <a class="btn pri" href="#kontakt">Kostenloses Kennenlernen</a>
+          <a class="btn sec" href="#preise">Preise ansehen</a>
+        </div>
+      </div>
+      <ul class="facts">
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5l8-2 8 2v14l-8 2z"/><path d="M12 3v18"/></svg><div><b>Klasse 1 bis 13</b><span>Alle Schularten</span></div></li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Bei Ihnen zu Hause oder online</b><span>In Cham, Waldmünchen und Umgebung oder per Videocall</span></div></li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Flexible Termine</b><span>Kein Vertrag, keine Mindestlaufzeit</span></div></li>
+      </ul>
+    </div>
+
+    <div class="stairs" aria-label="Von der Grundschule bis zum Abitur">
+      <div class="st" style="--h:70px;--w:52%;--i:0">
+        <div class="note hand">7 + 5 = 12 <svg width="32" height="26" aria-hidden="true"><use href="#tick"/></svg></div>
+        <div class="step"><b>Klasse 1–4</b><span>Grundschule</span></div>
+      </div>
+      <div class="st" style="--h:120px;--w:66%;--i:1">
+        <div class="note hand">¾ + ⅛ = ⅞ <svg width="32" height="26" aria-hidden="true"><use href="#tick"/></svg></div>
+        <div class="step"><b>Klasse 5–7</b><span>Unterstufe</span></div>
+      </div>
+      <div class="st" style="--h:170px;--w:82%;--i:2">
+        <div class="note hand">2x + 5 = 17 → x = 6 <svg width="32" height="26" aria-hidden="true"><use href="#tick"/></svg></div>
+        <div class="step"><b>Klasse 8–10</b><span>Quali und Mittlere Reife</span></div>
+      </div>
+      <div class="st" style="--h:220px;--w:100%;--i:3">
+        <div class="note hand">
+          <svg width="70" height="50" viewBox="0 0 74 52" aria-hidden="true"><path d="M2 40 H72 M37 50 V2" stroke="var(--soft)" stroke-width="1.5"/><path d="M10 6 Q37 78 64 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          f′(x) = 2x <svg width="32" height="26" aria-hidden="true"><use href="#tick"/></svg>
+        </div>
+        <div class="step"><b>Klasse 11–13</b><span>Oberstufe und Abitur</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="angebot">
+  <div class="wrap">
+    <div class="head">
+      <h2>Wobei ich Ihrem Kind helfe</h2>
+      <p>Wir arbeiten mit dem aktuellen Schulstoff, dem eigenen Heft und im Tempo Ihres Kindes.</p>
+    </div>
+    <div class="offer">
+      <article class="card">
+        <div class="hand">Seite 84, Nr. 3</div>
+        <h3>Hausaufgaben</h3>
+        <p>Gemeinsam durchgehen, bis Ihr Kind die Aufgaben selbst lösen kann.</p>
+      </article>
+      <article class="card">
+        <div class="hand">Brüche? Nochmal!</div>
+        <h3>Lernlücken schließen</h3>
+        <p>Herausfinden, wo es wirklich hakt, oft bei Stoff aus früheren Klassen, und es gezielt aufarbeiten.</p>
+      </article>
+      <article class="card">
+        <div class="hand">Schulaufgabe am Di.</div>
+        <h3>Schulaufgaben</h3>
+        <p>Typische Aufgaben üben und mit einem klaren Plan in die Schulaufgabe oder Ex.</p>
+      </article>
+      <article class="card">
+        <div class="hand">Abschluss geschafft</div>
+        <h3>Abschlussprüfungen</h3>
+        <p>Üben mit Original-Prüfungsaufgaben für Quali, Mittlere Reife und Abitur.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band sky" id="eltern">
+  <div class="wrap">
+    <div class="head">
+      <h2>Für Eltern</h2>
+      <p>Sie sollen wissen, bei wem Ihr Kind lernt und was dabei herauskommt.</p>
+    </div>
+    <div class="offer parents">
+      <article class="card">
+        <svg class="pic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        <h3>Immer derselbe Ansprechpartner</h3>
+        <p>Ihr Kind lernt immer mit mir, nicht mit wechselnden Lehrkräften wie bei großen Instituten.</p>
+      </article>
+      <article class="card">
+        <svg class="pic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h7M8.5 9h4"/></svg>
+        <h3>Rückmeldung an Sie</h3>
+        <p>Nach Absprache bekommen Sie regelmäßig eine kurze Nachricht, woran wir gearbeitet haben und wie es läuft.</p>
+      </article>
+      <article class="card">
+        <svg class="pic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>
+        <h3>Ohne Vertrag</h3>
+        <p>Keine Anmeldegebühr, keine Mindestlaufzeit. Absagen bis 24 Stunden vorher sind kostenfrei.</p>
+      </article>
+      <article class="card">
+        <svg class="pic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>
+        <h3>Kostenloses Kennenlernen</h3>
+        <p>15 Minuten am Telefon oder vor Ort, unverbindlich. Danach entscheiden Sie in Ruhe.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ueber-mich">
+  <div class="wrap about">
+    <div class="sheet" aria-hidden="true">
+      <div class="hand">a² + b² = c²</div>
+      <div class="hand">3² + 4² = 25</div>
+      <div class="hand">c = √25 = 5 <svg width="32" height="26"><use href="#tick"/></svg></div>
+    </div>
+    <div>
+      <h2>Über mich</h2>
+      <p>Ich bin Sandro, 21 Jahre alt, studiere an der Universität Regensburg und gebe seit über einem Jahr erfolgreich Nachhilfe in Mathe.</p>
+      <p>Mathe kann echt frustrierend sein, wenn man einmal den Faden verloren hat. Deshalb ist es mir besonders wichtig, dass wir ohne Stress und Druck an die Sache rangehen. Bei mir gibt es keine dummen Fragen. Wir schauen uns den Stoff in Ruhe und an einfachen Beispielen so lange an, bis es wirklich Klick gemacht hat.</p>
+      <p>Ob bei Ihnen zu Hause in Cham, Waldmünchen und Umgebung oder online, entscheiden Sie.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band sky" id="preise">
+  <div class="wrap">
+    <div class="head">
+      <h2>Preise</h2>
+      <p>Bezahlt wird nur, was stattfindet. Präsenzunterricht in Cham, Waldmünchen und Umgebung, online von überall.</p>
+    </div>
+    <div class="prices">
+      <div class="pr">
+        <h3>Einzelstunde</h3>
+        <div class="amt">20 € <small>/ 50 Min.</small></div>
+        <p>Für Hausaufgaben und den laufenden Stoff, flexibel buchbar.</p>
+      </div>
+      <div class="pr best">
+        <h3>10er-Karte</h3>
+        <div class="amt">190 € <small>/ 10 Einheiten</small></div>
+        <p>10 Einheiten à 50 Minuten. Fester Termin pro Woche, um Lernlücken Schritt für Schritt zu schließen.</p>
+      </div>
+      <div class="pr">
+        <h3>Prüfungsvorbereitung</h3>
+        <div class="amt">36 € <small>/ 90 Min.</small></div>
+        <p>Intensiv vor Schulaufgaben, Quali, Mittlerer Reife oder Abitur.</p>
+      </div>
+    </div>
+    <p class="note2">Das erste Kennenlernen (15 Minuten) ist kostenlos. Absagen bis 24 Stunden vorher sind kostenfrei.</p>
+    <p class="thanks"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Mit jeder Stunde helfen Sie nicht nur Ihrem Kind, sondern unterstützen auch mich dabei, mein Studium zu finanzieren. Dafür ein herzliches Dankeschön!</span></p>
+  </div>
+</section>
+
+<section class="band" id="kontakt">
+  <div class="wrap contact">
+    <div>
+      <h2>Kostenloses Kennenlernen vereinbaren</h2>
+      <p style="margin-top:14px;color:var(--soft);font-size:18px">Rufen Sie mich gern an oder schreiben Sie mir kurz, in welche Klasse Ihr Kind geht und wobei es Hilfe braucht. Ich melde mich innerhalb von 24 Stunden.</p>
+      <div class="direct">
+        <a href="tel:+4917681212487"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><div>0176 81212487<span>Anruf</span></div></a>
+        <a href="https://wa.me/4917681212487" target="_blank" rel="noopener"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><div>WhatsApp-Nachricht<span>0176 81212487</span></div></a>
+        <a href="mailto:Sandro.Nachhilfe@gmail.com"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div>Sandro.Nachhilfe@gmail.com<span>E-Mail</span></div></a>
+      </div>
+    </div>
+    <form id="f" novalidate>
+      <label>Ihr Name<input id="name" name="name" autocomplete="name" placeholder="Vor- und Nachname"></label>
+      <label>Telefon oder E-Mail<input id="reach" name="reach" placeholder="Wie erreiche ich Sie?"></label>
+      <label>Klasse Ihres Kindes<select id="klasse" name="klasse"><option value="">Bitte wählen</option></select></label>
+      <label>Wo?<select id="ort" name="ort"><option>Bei uns zu Hause (Cham, Waldmünchen und Umgebung)</option><option>Online</option><option>Egal</option></select></label>
+      <label class="full">Nachricht<textarea id="msg" name="msg" placeholder="z. B. Schulaufgabe in zwei Wochen, Thema Bruchrechnen"></textarea></label>
+      <button class="btn pri full" type="submit">Anfrage senden</button>
+      <div class="out" id="out" role="status"></div>
+    </form>
+  </div>
+</section>
+<section class="band sky" id="impressum">
+  <div class="wrap legal">
+    <h2>Impressum</h2>
+    <p class="legal-sub">Angaben gemäß § 5 DDG</p>
+    <p>Sandro Draxler<br>Franz Mayer Straße 13<br>93053 Regensburg</p>
+    <p><b>Kontakt</b><br>E-Mail: <a href="mailto:Sandro.Nachhilfe@gmail.com">Sandro.Nachhilfe@gmail.com</a><br>Telefon: <a href="tel:+4917681212487">0176 81212487</a></p>
+  </div>
+</section>
+
+<section class="band" id="datenschutz">
+  <div class="wrap legal">
+    <h2>Datenschutzerklärung</h2>
+    <p class="legal-sub">Stand: Dezember 2026</p>
+
+    <h3>1. Verantwortlicher</h3>
+    <p>Verantwortlich für die Verarbeitung personenbezogener Daten auf dieser Website ist:<br>Sandro Draxler, Franz Mayer Straße 13, 93053 Regensburg<br>E-Mail: <a href="mailto:Sandro.Nachhilfe@gmail.com">Sandro.Nachhilfe@gmail.com</a>, Telefon: <a href="tel:+4917681212487">0176 81212487</a></p>
+
+    <h3>2. Grundsätzliches</h3>
+    <p>Ich verarbeite personenbezogene Daten nur, soweit das für die Bereitstellung dieser Website und für die Nachhilfe nötig ist. Diese Website setzt keine Cookies, verwendet keine Analyse- oder Tracking-Werkzeuge, zeigt keine Werbung und lädt keine Schriftarten oder Inhalte von fremden Servern.</p>
+
+    <h3>3. Hosting und Server-Logfiles</h3>
+    <p>Beim Aufruf dieser Website verarbeitet der Hosting-Anbieter, auf dessen Servern die Seite liegt, automatisch technische Daten, die Ihr Browser übermittelt (z. B. IP-Adresse, Datum und Uhrzeit des Abrufs, aufgerufene Seite, Browsertyp und Betriebssystem). Das ist nötig, um die Website sicher und funktionsfähig auszuliefern. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse am sicheren Betrieb der Website). Ich selbst werte diese Daten nicht aus.</p>
+    <p>Diese Website wird bei Netlify gehostet, einem Dienst der Netlify, Inc., San Francisco, USA. Dabei werden die genannten Daten auch auf Servern in den USA verarbeitet. Netlify ist nach dem EU-US Data Privacy Framework zertifiziert. Damit ist ein angemessenes Datenschutzniveau gewährleistet (Art. 45 DSGVO). Mit Netlify besteht ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO).</p>
+
+    <h3>4. Kontaktaufnahme</h3>
+    <p>Wenn Sie mich per E-Mail, Telefon oder WhatsApp kontaktieren, verarbeite ich die Angaben, die Sie mir mitteilen (z. B. Name, Kontaktdaten, Klasse, Anliegen), um Ihre Anfrage zu beantworten und die Nachhilfe zu vereinbaren und durchzuführen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Anbahnung und Durchführung eines Vertrags) bzw. Art. 6 Abs. 1 lit. f DSGVO bei allgemeinen Anfragen.</p>
+    <p><b>Kontaktformular:</b> Das Formular auf dieser Seite speichert oder versendet keine Daten über die Website. Es erstellt lediglich eine vorbereitete E-Mail in Ihrem eigenen E-Mail-Programm, die Sie selbst absenden.</p>
+    <p><b>E-Mail:</b> Für E-Mails nutze ich Gmail, einen Dienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. E-Mails werden dabei auf Servern von Google gespeichert; eine Übermittlung in die USA ist möglich. Google ist nach dem EU-US Data Privacy Framework zertifiziert.</p>
+    <p><b>WhatsApp:</b> Wenn Sie mich über WhatsApp kontaktieren, werden Ihre Nachrichten und Ihre Telefonnummer auch von WhatsApp Ireland Limited, Merrion Road, Dublin 4, Irland, verarbeitet; eine Übermittlung in die USA ist möglich. Wenn Sie das nicht möchten, erreichen Sie mich auch per Anruf oder E-Mail.</p>
+    <p>Ihre Daten lösche ich, sobald sie für die Anfrage bzw. die Nachhilfe nicht mehr benötigt werden, sofern keine gesetzlichen Aufbewahrungspflichten (z. B. für Rechnungen) entgegenstehen.</p>
+
+    <h3>5. Schülerinnen und Schüler unter 16 Jahren</h3>
+    <p>Bei Kindern und Jugendlichen unter 16 Jahren bitte ich darum, dass die Anfrage über oder mit Zustimmung eines Elternteils erfolgt.</p>
+
+    <h3>6. Ihre Rechte</h3>
+    <p>Sie haben jederzeit das Recht auf Auskunft über Ihre gespeicherten Daten (Art. 15 DSGVO), auf Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und auf Widerspruch gegen die Verarbeitung (Art. 21 DSGVO). Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3 DSGVO). Eine formlose Nachricht an die oben genannten Kontaktdaten genügt.</p>
+    <p>Außerdem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Zuständig ist das Bayerische Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach.</p>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Mathe-Nachhilfe Sandro</span>
+    <span><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const MAIL = 'Sandro.Nachhilfe@gmail.com';
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const sel = document.getElementById('klasse');
+  sel.insertAdjacentHTML('beforeend', Array.from({length:13}, (_, i) => `<option>Klasse ${i + 1}</option>`).join(''));
+
+  const f = document.getElementById('f');
+  const out = document.getElementById('out');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const d = new FormData(f);
+    const name = (d.get('name') || '').trim();
+    const reach = (d.get('reach') || '').trim();
+    if (!name || !reach) {
+      out.className = 'out show';
+      out.textContent = 'Bitte geben Sie Ihren Namen und eine Telefonnummer oder E-Mail-Adresse an.';
+      (name ? f.reach : f.name).focus();
+      return;
+    }
+    const text = [
+      'Hallo Sandro, ich interessiere mich für Mathe-Nachhilfe für mein Kind.', '',
+      'Name: ' + name,
+      'Kontakt: ' + reach,
+      'Klasse des Kindes: ' + (d.get('klasse') || 'k. A.'),
+      'Wo: ' + d.get('ort'), '',
+      (d.get('msg') || '').trim()
+    ].join('\n').trim();
+    const href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Anfrage Mathe-Nachhilfe: ' + name) + '&body=' + encodeURIComponent(text);
+    out.className = 'out show';
+    out.innerHTML = '<b>Fast geschafft.</b> Ihr E-Mail-Programm sollte sich öffnen. Falls nicht, kopieren Sie die Nachricht und schicken Sie sie an ' + esc(MAIL) + ' oder per WhatsApp an 0176 81212487.<pre>' + esc(text) + '</pre><button type="button" class="btn sec" id="cp">Nachricht kopieren</button>';
+    document.getElementById('cp').addEventListener('click', async ev => {
+      try { await navigator.clipboard.writeText(text); ev.target.textContent = 'Kopiert'; }
+      catch { ev.target.textContent = 'Bitte Text markieren und kopieren'; }
+    });
+    try { window.location.href = href; } catch {}
+  });
+}
+</script>
+</body>
+</html>
